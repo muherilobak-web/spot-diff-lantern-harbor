@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Harbor — Twin Dusk | Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="game-shell">
+  <header class="top-bar">
+    <div class="title-block">
+      <h1><span class="title-lantern" aria-hidden="true"></span>Lantern Harbor</h1>
+      <p>Twin Dusk · Spot the Difference</p>
+    </div>
+    <div class="stat-cards" aria-label="Game status">
+      <div class="stat-card stat-remaining">
+        <span class="stat-label">Remaining</span>
+        <span class="stat-value" id="remaining-number">12</span>
+      </div>
+      <div class="stat-card" id="timer-card">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timer-number">3:00</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score-number">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Hints</span>
+        <span class="stat-value" id="hints-number">3</span>
+      </div>
+    </div>
+    <div class="control-buttons">
+      <button type="button" id="hint-button" class="control-button button-hint">Hint (H)</button>
+      <button type="button" id="restart-button" class="control-button">Restart (R)</button>
+      <button type="button" id="mute-button" class="control-button" aria-pressed="false">Sound: On</button>
+    </div>
+  </header>
+
+  <section class="scene-bar">
+    <nav class="scene-tabs" aria-label="Choose a scene">
+      <button type="button" class="scene-tab tab-active">1 · Harbor</button>
+      <button type="button" class="scene-tab">2 · Market</button>
+      <button type="button" class="scene-tab">3 · Station</button>
+    </nav>
+    <div class="scene-heading">
+      <strong id="scene-title">Scene 1 · Lantern Harbor</strong>
+      <span id="scene-subtitle">Twin dusk over the water</span>
+    </div>
+    <div class="progress-wrap">
+      <div id="progress-dots" class="progress-dots" aria-label="Differences found"></div>
+      <span id="combo-badge" class="combo-badge"></span>
+    </div>
+    <p id="message-line" class="message-line">Click a difference in either picture.</p>
+  </section>
+
+  <section class="panels-wrap">
+    <figure class="panel-frame">
+      <canvas id="panel-left" width="616" height="552" aria-label="Left picture"></canvas>
+      <figcaption>Left twin</figcaption>
+    </figure>
+    <figure class="panel-frame">
+      <canvas id="panel-right" width="616" height="552" aria-label="Right picture"></canvas>
+      <figcaption>Right twin</figcaption>
+    </figure>
+    <div id="overlay" class="overlay" role="dialog" aria-labelledby="overlay-title">
+      <div class="overlay-card">
+        <h2 id="overlay-title">Scene Complete!</h2>
+        <p id="overlay-stars" class="overlay-stars">★★★</p>
+        <p id="overlay-text" class="overlay-text"></p>
+        <div class="overlay-buttons">
+          <button type="button" id="overlay-primary" class="overlay-button button-primary">Next Scene</button>
+          <button type="button" id="overlay-secondary" class="overlay-button">Replay Scene</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <span><strong>Click</strong> a difference in either picture</span>
+    <span>Wrong click <strong>−5s</strong></span>
+    <span><strong>H</strong> hint · <strong>R</strong> restart · <strong>M</strong> mute · <strong>1/2/3</strong> scenes</span>
+    <span>12 differences hide in every scene</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
